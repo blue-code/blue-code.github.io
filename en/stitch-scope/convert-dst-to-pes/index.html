@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Convert DST to PES on Windows</title>
+<meta name="description" content="Convert DST embroidery files to PES on Windows 10 or 11, one file or a whole folder: what changes, and how each copy is checked within 0.1 mm.">
+<link rel="canonical" href="https://blue-code.github.io/en/stitch-scope/convert-dst-to-pes/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Convert DST to PES on Windows">
+<meta property="og:description" content="Convert DST embroidery files to PES on Windows 10 or 11, one file or a whole folder: what changes, and how each copy is checked within 0.1 mm.">
+<meta property="og:url" content="https://blue-code.github.io/en/stitch-scope/convert-dst-to-pes/">
+<meta property="og:image" content="https://blue-code.github.io/assets/stitch-scope/windows-pes-open.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="671">
+<link rel="stylesheet" href="/assets/site.css">
+<style>figure.wshot{margin:20px 0 26px}figure.wshot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}figure.wshot.narrow img{max-width:544px}figure.wshot figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.6}ol.steps li{margin:10px 0}td.y{white-space:nowrap}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Convert DST to PES on Windows","description":"Convert DST embroidery files to PES on Windows 10 or 11, one file or a whole folder: what changes, and how each copy is checked within 0.1 mm.","image":"https://blue-code.github.io/assets/stitch-scope/windows-pes-open.jpg","inLanguage":"en","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://blue-code.github.io/en/stitch-scope/convert-dst-to-pes/","author":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"},"publisher":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"}}</script>
+</head>
+<body>
+<header class="site"><nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/">blue-code</a></li><li><a href="/en/stitch-scope/">StitchScope: Embroidery Viewer</a></li><li aria-current="page">Convert DST to PES</li></ol></nav></header>
+<main>
+<h1>How to Convert DST to PES on Windows</h1>
+<p class="sub">One file or a whole folder, with every copy checked before it's saved</p>
+<p><b>Short answer:</b> Open the DST file in <b>StitchScope</b>, click <b>Convert</b>, choose <b>PES</b> and save. For many files, use <b>Batch</b> to convert a whole folder at once. Each copy is read back after saving and kept only if the stitch path stays within 0.1 mm of the original, and your original file is never changed. Opening and checking the DST file is free. Converting is part of <b>StitchScope Pro</b>, a one-time purchase.</p>
+<p><a class="btn" href="https://apps.microsoft.com/detail/9nzr9j58c01t?cid=web-guide-convert-dst-to-pes">Get StitchScope from the Microsoft Store</a></p>
+
+<h2>Which conversions are supported</h2>
+<ul>
+<li><b>Convert to:</b> PES, DST, JEF, EXP and VP3. So besides DST to PES, you can convert PES to DST, DST to JEF, JEF to PES, VP3 to PES and so on.</li>
+<li><b>Convert from:</b> any of those five, plus PEC, XXX, U01, HUS and SEW. StitchScope can open those five extra formats and convert them, but it doesn't save in them.</li>
+</ul>
+
+<h2>Convert one DST file to PES</h2>
+<ol class="steps">
+<li><b>Install StitchScope</b> from the <a href="https://apps.microsoft.com/detail/9nzr9j58c01t?cid=web-guide-convert-dst-to-pes">Microsoft Store</a> (Windows 10 version 2004 or later, or Windows 11).</li>
+<li><b>Open the DST file</b> with <b>Open</b>, <b>Ctrl+O</b> or drag and drop. Check the size, stitch count and preflight warnings first. That part is free.</li>
+<li><b>Click Convert.</b> If you haven't bought Pro yet, StitchScope first shows what Pro includes, and you choose whether to buy.</li>
+<li><b>Choose PES</b> in the Format list. The dialog lists what the PES file will keep and what may change.
+<figure class="wshot narrow"><img src="/assets/stitch-scope/windows-convert-dialog.jpg" alt="StitchScope Convert dialog with a Format list and notes on what the chosen format keeps" width="504" height="321" loading="lazy"><figcaption>The Convert dialog. The notes change with the format you pick (VP3 is shown here).</figcaption></figure></li>
+<li><b>Click Save as</b> and choose a name and folder. StitchScope suggests the original's name and folder. If a file with that name already exists, it adds a number instead of replacing it.</li>
+<li><b>Done.</b> StitchScope reads the new PES file back and compares it with the original. If the stitch path moved by more than 0.1 mm, it deletes the copy and tells you, instead of leaving you a bad file.</li>
+</ol>
+
+<h2>Convert a whole folder of DST files</h2>
+<ol class="steps">
+<li>Click <b>Batch</b> and choose the folder with your designs.</li>
+<li>Pick <b>PES</b> under <b>Convert to</b>. Tick <b>Include subfolders</b> if the designs are in folders inside it.</li>
+<li>Click <b>Convert all</b>. When it's done, you'll see how many files were saved, skipped and failed.
+<figure class="wshot narrow"><img src="/assets/stitch-scope/windows-batch-convert.jpg" alt="StitchScope Batch convert window converting a folder to PES: saved 5, skipped 1, failed 0" width="544" height="349" loading="lazy"><figcaption>Batch convert: copies go to a "Converted PES" folder inside the folder you picked.</figcaption></figure></li>
+<li>Click <b>Open folder</b> to see the results. The copies are in a <b>Converted PES</b> folder, with the same subfolders as the originals.</li>
+</ol>
+<p>Files that are already PES are skipped. A copy that fails the 0.1 mm check is deleted and counted as failed, and the batch carries on with the next file.</p>
+
+<h2>What changes when you convert</h2>
+<p>Embroidery formats don't all store the same things. The Convert dialog shows these notes before you save:</p>
+<div class="table-wrap"><table><thead><tr><th>Convert to</th><th>Thread colors</th><th>Other notes</th></tr></thead><tbody>
+<tr><td>PES</td><td>From a fixed color chart, so exact RGB values may change</td><td>Jumps, trims and color changes are kept</td></tr>
+<tr><td>DST</td><td>None. The file gets estimated colors</td><td>Trims are stored as jumps. Hoop size and design notes aren't stored. Stitches longer than 12.1 mm are split</td></tr>
+<tr><td>JEF</td><td>From a fixed color chart, so exact RGB values may change</td><td>Jumps are stored as trims. A hoop size is chosen from the design size</td></tr>
+<tr><td>EXP</td><td>None. The file gets estimated colors</td><td>Jumps, trims and color changes are kept. Stitches longer than 12.7 mm are split</td></tr>
+<tr><td>VP3</td><td>Keeps thread RGB</td><td>The first point of each color is a jump. Other jumps are stored as trims</td></tr>
+</tbody></table></div>
+<p>In every case, the stitch path is kept within 0.1 mm, and sequin and needle changes are stored as stitches.</p>
+
+<h3>About colors in DST to PES</h3>
+<p>A DST file has no thread colors, only color stops. The PES copy keeps every color stop, with StitchScope's estimated colors matched to the PES color chart. The color changes are all kept, so the design still sews in the same color blocks. Choose the real threads from the design's own thread chart, if it came with one.</p>
+
+<h2>Before you stitch</h2>
+<p>StitchScope checks every converted file by reading it back, but embroidery machines differ by model. <b>Test-stitch a converted design on scrap fabric</b> before you use it on a real project.</p>
+
+<h2>Selling designs? Make a seller pack</h2>
+<p>With Pro, the <b>Pack</b> button saves the design in all five formats (PES, DST, JEF, EXP and VP3), plus a preview PNG and a PDF design sheet, in one folder next to the original.</p>
+
+<h2>Free vs. Pro</h2>
+<div class="table-wrap"><table><thead><tr><th>What you can do</th><th>Free</th><th>Pro (one-time)</th></tr></thead><tbody>
+<tr><td>Open and inspect DST, PES and 8 other formats</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Stitch count, size, hoop fit, preflight warnings, stitch player</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Convert one file to PES, DST, JEF, EXP or VP3</td><td class="y">No</td><td class="y">Yes</td></tr>
+<tr><td>Convert a whole folder (Batch)</td><td class="y">No</td><td class="y">Yes</td></tr>
+<tr><td>Seller pack, PNG/SVG export, true-size print template</td><td class="y">No</td><td class="y">Yes</td></tr>
+</tbody></table></div>
+<p class="note">Pro is a one-time in-app purchase with no subscription. It works on your Windows PCs that use the same Microsoft account.</p>
+
+<h2>FAQ</h2>
+<div class="faq">
+<h3>Does converting change my original DST file?</h3>
+<p>No. StitchScope always saves a new file and never writes over the original.</p>
+<h3>Can I convert PES to DST too?</h3>
+<p>Yes. Pick DST in the Convert dialog. The DST copy won't have thread colors, because the DST format doesn't store them.</p>
+<h3>Can StitchScope save HUS, XXX or SEW files?</h3>
+<p>No. It can open and convert from PEC, XXX, U01, HUS and SEW, but it only saves PES, DST, JEF, EXP and VP3.</p>
+<h3>Is DST to PES conversion free?</h3>
+<p>No. Viewing is free, and conversion needs Pro, a one-time purchase. You can open and check your files for free before you decide.</p>
+<h3>Does it resize the design?</h3>
+<p>No. StitchScope doesn't scale, edit or digitize designs. The converted file keeps the design's size and stitch path, within 0.1 mm.</p>
+</div>
+
+<h2>More StitchScope guides</h2>
+<ul class="related">
+<li><a href="/en/stitch-scope/open-pes-files-windows/">How to Open PES Embroidery Files on Windows</a></li>
+<li><a href="/en/stitch-scope/view-dst-files-windows-11/">How to View DST Embroidery Files on Windows 11</a></li>
+<li><a href="/en/stitch-scope/check-stitch-count-design-size/">How to Check Stitch Count and Design Size Before Stitching</a></li>
+</ul>
+
+<aside class="cta"><img src="/assets/stitch-scope/icon-windows-150.png" alt="" width="64" height="64"><div><p class="t">StitchScope - Embroidery Viewer &amp; Converter</p><p>Free to view on Windows 10 and 11. Pro is a one-time purchase.</p>
+<a class="btn" href="https://apps.microsoft.com/detail/9nzr9j58c01t?cid=web-guide-convert-dst-to-pes">Get it from the Microsoft Store</a></div></aside>
+</main>
+<footer class="site"><p><a href="/apps/">All apps</a> · <a href="/legal/">Privacy · Support</a></p><p>© blue-code</p></footer>
+</body>
+</html>
