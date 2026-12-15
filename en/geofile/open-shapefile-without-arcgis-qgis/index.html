@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Open a Shapefile on Windows Without ArcGIS or QGIS</title>
+<meta name="description" content="Open .shp files on Windows 10 or 11 without a full GIS: see the map, the attribute table and the coordinate system, and fix a missing .prj or garbled text. Works offline.">
+<link rel="canonical" href="https://blue-code.github.io/en/geofile/open-shapefile-without-arcgis-qgis/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Open a Shapefile on Windows Without ArcGIS or QGIS">
+<meta property="og:description" content="Open .shp files on Windows 10 or 11 without a full GIS: see the map, the attribute table and the coordinate system, and fix a missing .prj or garbled text. Works offline.">
+<meta property="og:url" content="https://blue-code.github.io/en/geofile/open-shapefile-without-arcgis-qgis/">
+<meta property="og:image" content="https://blue-code.github.io/assets/geofile/windows-shapefile-map.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<link rel="stylesheet" href="/assets/site.css">
+<style>figure.wshot{margin:20px 0 26px}figure.wshot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}figure.wshot.narrow img{max-width:544px}figure.wshot figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.6}ol.steps li{margin:10px 0}td.y{white-space:nowrap}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Open a Shapefile on Windows Without ArcGIS or QGIS","description":"Open .shp files on Windows 10 or 11 without a full GIS: see the map, the attribute table and the coordinate system, and fix a missing .prj or garbled text. Works offline.","image":"https://blue-code.github.io/assets/geofile/windows-shapefile-map.jpg","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":"https://blue-code.github.io/en/geofile/open-shapefile-without-arcgis-qgis/","author":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"},"publisher":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"}}</script>
+</head>
+<body>
+<header class="site"><nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/">blue-code</a></li><li><a href="/en/geofile/">GeoFile for Windows</a></li><li aria-current="page">Open a shapefile</li></ol></nav></header>
+<main>
+<h1>How to Open a Shapefile on Windows Without ArcGIS or QGIS</h1>
+<p class="sub">See the map, the attribute table and the coordinate system in a small offline app</p>
+<p><b>Short answer:</b> A shapefile is a set of files that belong together. Keep the <b>.shp</b>, <b>.shx</b> and <b>.dbf</b> files in the same folder, then open the .shp file in <b>GeoFile</b>, or open the ZIP file it came in. You'll see the map, the attribute table, the coordinate system and a data check. Viewing is free with no time limit, and you don't need ArcGIS, QGIS, an account or an internet connection.</p>
+<p><a class="btn" href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-open-shapefile-without-arcgis-qgis">Get GeoFile from the Microsoft Store</a></p>
+
+<h2>Which files make up a shapefile</h2>
+<p>When someone sends you "a shapefile", you usually get several files with the same name and different extensions. GeoFile looks for them in the folder of the .shp file.</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What it holds</th><th>If it's missing</th></tr></thead><tbody>
+<tr><td>.shp</td><td>The shapes (points, lines or polygons)</td><td>This is the file you open</td></tr>
+<tr><td>.shx</td><td>An index of the shapes</td><td>GeoFile offers to open a temporary repaired copy. Your files are not changed</td></tr>
+<tr><td>.dbf</td><td>The attribute table</td><td>The shapefile can't be opened. GeoFile names the missing file</td></tr>
+<tr><td>.prj</td><td>The coordinate system</td><td>The map still opens. Use <b>Assign CRS</b> to set it (see below)</td></tr>
+<tr><td>.cpg</td><td>The text encoding of the attributes</td><td>GeoFile guesses the encoding. Use <b>Change encoding</b> if text looks wrong</td></tr>
+</tbody></table></div>
+
+<h2>Open a shapefile in GeoFile</h2>
+<ol class="steps">
+<li><b>Install GeoFile</b> from the <a href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-open-shapefile-without-arcgis-qgis">Microsoft Store</a> (Windows 10 version 1809 or later, or Windows 11).</li>
+<li><b>Open the .shp file.</b> Click <b>Open file</b> on the home screen, press <b>Ctrl+O</b>, or drag the file onto the window. You can also drop a whole folder. If the shapefile came as a <b>.zip</b>, open the ZIP file itself. GeoFile unpacks it to a temporary folder and leaves the ZIP as it is.</li>
+<li><b>Look at the map.</b> Scroll to zoom, drag to pan, click a shape to select it, and double-click to zoom to it. <b>Ctrl+0</b> zooms back to everything.</li>
+<li><b>Read the attribute table</b> at the bottom. Click a column to sort, or press <b>Ctrl+F</b> to search all fields or one field. Selecting a row selects the shape on the map, and the other way around.</li>
+<li><b>Check the Inspector</b> on the right. It lists the file parts it found (✓ .shp ✓ .shx ✓ .dbf ✓ .prj ✓ .cpg), the text encoding, the coordinate system with its EPSG code, the fields, the extent and the results of the data check. Select a shape to see its type, vertex count, area and perimeter.
+<figure class="wshot"><img src="/assets/geofile/windows-shapefile-map.jpg" alt="GeoFile showing a US states shapefile on a map with the attribute table below and the Inspector listing file parts and the coordinate system NAD83 / Conus Albers, EPSG:5070" width="1200" height="675" loading="lazy"><figcaption>A shapefile in NAD83 / Conus Albers (EPSG:5070) with a GeoJSON and a KML layer drawn on top. Each layer keeps its own coordinate system.</figcaption></figure></li>
+</ol>
+<p>You can open several shapefiles, GeoJSON and KML files at once. Each appears as a layer on the left, where you can hide it, change its color or move it up and down.</p>
+
+<h2>Common problems and how to fix them</h2>
+<h3>"Required file is missing: name.dbf"</h3>
+<p>The .dbf file must be in the same folder and have the same name as the .shp file. Ask the sender for the complete set, or check that you unpacked every file from the ZIP.</p>
+<h3>The .shx file is missing</h3>
+<p>GeoFile asks whether to open a temporary repaired copy. Your original files stay untouched.</p>
+<h3>No .prj file: the coordinate system is unknown</h3>
+<p>The map still opens, but GeoFile can't overlay the layer on other layers, measure it or transform its coordinates until it knows the coordinate system. Click <b>Assign CRS</b> in the Inspector and search by EPSG code or name. This only declares which system the numbers are in. It doesn't change any coordinates, and the .prj file isn't written to your folder. GeoFile never assumes WGS 84 (EPSG:4326) on its own.</p>
+<h3>Attribute text looks garbled</h3>
+<p>If accented letters or non-Latin text look wrong, the .dbf file is in a different encoding than GeoFile expected. Click <b>Change encoding</b>, pick one (UTF-8, Windows-1252, ISO-8859-1, CP949, Shift_JIS and more) and check the preview of the first 20 rows before you apply it. The .dbf file itself isn't changed.</p>
+<h3>The file is large</h3>
+<p>The attribute table stays fast with 100,000 or more features. Opening and viewing large files is free.</p>
+
+<h2>What else you can do once it's open</h2>
+<ul>
+<li><b>Measure</b> distance and area on the map with the Distance and Area tools. Measurements are geodesic, so they're correct even for longitude/latitude data.</li>
+<li><b>Save a map image</b> as a PNG, with a white or transparent background and an optional coordinate grid.</li>
+<li><b>Export the attribute table to CSV</b> for Excel. See <a href="/en/geofile/shapefile-to-csv-excel/">How to Convert a Shapefile to CSV for Excel</a>.</li>
+<li><b>Convert</b> the shapefile to GeoJSON or KML, or reproject it to another coordinate system. Every conversion is opened again and checked after saving.</li>
+</ul>
+
+<h2>Free vs. Pro</h2>
+<div class="table-wrap"><table><thead><tr><th>What you can do</th><th>Free</th><th>Pro (one-time)</th></tr></thead><tbody>
+<tr><td>Open SHP (also inside ZIP), GeoJSON and KML: map, attribute table, search, Inspector</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Data check, distance and area measurement, PNG map image</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Assign a missing coordinate system, change the text encoding</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Convert between SHP, GeoJSON and KML, with reprojection</td><td>Up to 1,000 features at a time</td><td class="y">No limit</td></tr>
+<tr><td>Export CSV</td><td>Up to 1,000 rows at a time</td><td class="y">No limit</td></tr>
+<tr><td>Batch convert many files or whole folders</td><td class="y">No</td><td class="y">Yes</td></tr>
+</tbody></table></div>
+<p class="note">GeoFile Pro is a one-time in-app purchase with no subscription. It also works on your other PCs that use the same Microsoft account.</p>
+
+<h2>FAQ</h2>
+<div class="faq">
+<h3>Do I need ArcGIS or QGIS installed?</h3>
+<p>No. GeoFile has its own GIS engine built in and doesn't use any other GIS software on your PC.</p>
+<h3>Can I edit the shapefile in GeoFile?</h3>
+<p>No. GeoFile opens, checks, converts and exports GIS files, but it doesn't edit shapes or attribute values. It never changes your original files.</p>
+<h3>Does GeoFile show a street map or satellite image behind my data?</h3>
+<p>No. GeoFile works offline, so it draws your data on a plain background, with an optional coordinate grid.</p>
+<h3>Which formats does GeoFile open?</h3>
+<p>Shapefile (.shp, also inside a .zip), GeoJSON (.geojson or .json) and KML (.kml). It doesn't open KMZ, GeoPackage, file geodatabases or CAD drawings.</p>
+<h3>Are my files uploaded anywhere?</h3>
+<p>No. GeoFile works fully offline, with no account and no tracking.</p>
+</div>
+
+<h2>More GeoFile guides</h2>
+<ul class="related">
+<li><a href="/en/geofile/convert-kml-to-shapefile/">How to Convert KML to Shapefile on Windows</a></li>
+<li><a href="/en/geofile/shapefile-to-csv-excel/">How to Convert a Shapefile to CSV for Excel on Windows</a></li>
+<li><a href="/en/geofile/view-geojson-windows/">How to Open and View GeoJSON Files on Windows</a></li>
+</ul>
+
+<aside class="cta"><img src="/assets/geofile/icon-windows-150.png" alt="" width="64" height="64"><div><p class="t">GeoFile: Shapefile, KML &amp; GeoJSON Viewer &amp; Converter</p><p>Free to view on Windows 10 and 11. Pro is a one-time purchase.</p>
+<a class="btn" href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-open-shapefile-without-arcgis-qgis">Get it from the Microsoft Store</a></div></aside>
+</main>
+<footer class="site"><p><a href="/en/geofile/">GeoFile for Windows</a> · <a href="/legal/geofile/">Privacy</a></p><p>© blue-code</p></footer>
+</body>
+</html>

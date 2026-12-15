@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Open and View GeoJSON Files on Windows</title>
+<meta name="description">Open .geojson files on Windows 10 or 11 as a map and attribute table instead of raw text, check the geometry for errors, and convert to shapefile or KML. Works offline.">
+<link rel="canonical" href="https://blue-code.github.io/en/geofile/view-geojson-windows/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Open and View GeoJSON Files on Windows">
+<meta property="og:description" content="Open .geojson files on Windows 10 or 11 as a map and attribute table instead of raw text, check the geometry for errors, and convert to shapefile or KML. Works offline.">
+<meta property="og:url" content="https://blue-code.github.io/en/geofile/view-geojson-windows/">
+<meta property="og:image" content="https://blue-code.github.io/assets/geofile/windows-map-light.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<link rel="stylesheet" href="/assets/site.css">
+<style>figure.wshot{margin:20px 0 26px}figure.wshot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}figure.wshot.narrow img{max-width:544px}figure.wshot.slim img{max-width:328px}figure.wshot figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.6}ol.steps li{margin:10px 0}td.y{white-space:nowrap}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Open and View GeoJSON Files on Windows","description":"Open .geojson files on Windows 10 or 11 as a map and attribute table instead of raw text, check the geometry for errors, and convert to shapefile or KML. Works offline.","image":"https://blue-code.github.io/assets/geofile/windows-map-light.jpg","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":"https://blue-code.github.io/en/geofile/view-geojson-windows/","author":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"},"publisher":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"}}</script>
+</head>
+<body>
+<header class="site"><nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/">blue-code</a></li><li><a href="/en/geofile/">GeoFile for Windows</a></li><li aria-current="page">View GeoJSON</li></ol></nav></header>
+<main>
+<h1>How to Open and View GeoJSON Files on Windows</h1>
+<p class="sub">See the data as a map and a table, not as a wall of text</p>
+<p><b>Short answer:</b> Notepad and web browsers show a GeoJSON file as text. To see it as a map with an attribute table, open the .geojson (or .json) file in <b>GeoFile</b>. You'll also see the coordinate system and a geometry check that points out broken or suspicious shapes. Viewing is free with no time limit, works offline and never uploads your file.</p>
+<p><a class="btn" href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-view-geojson-windows">Get GeoFile from the Microsoft Store</a></p>
+
+<h2>Open a GeoJSON file</h2>
+<ol class="steps">
+<li><b>Install GeoFile</b> from the <a href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-view-geojson-windows">Microsoft Store</a> (Windows 10 version 1809 or later, or Windows 11).</li>
+<li><b>Open the file.</b> Click <b>Open file</b> on the home screen, press <b>Ctrl+O</b>, or drag the file onto the window. Files ending in .json open too, as long as they contain GeoJSON. You can open several files at once, including shapefiles and KML files, and they're drawn as layers on one map.</li>
+<li><b>Look at the map.</b> Scroll to zoom, drag to pan, click a feature to select it, and double-click to zoom to it. <b>Ctrl+0</b> shows everything again. Polygons with holes are drawn with real holes.</li>
+<li><b>Read the attribute table</b> at the bottom: every feature's properties as rows. Click a column to sort, or press <b>Ctrl+F</b> to search. A selected row is highlighted on the map, and the other way around.
+<figure class="wshot"><img src="/assets/geofile/windows-map-light.jpg" alt="GeoFile in the light theme with layers on the left, a map in the middle, the attribute table below and the Inspector on the right" width="1200" height="675" loading="lazy"><figcaption>GeoFile in the light theme. A shapefile layer is selected here; GeoJSON layers open in the same view.</figcaption></figure></li>
+<li><b>Check the Inspector</b> on the right. It shows the layer's geometry type, feature count and extent, the coordinate system, the fields with their types, details of the selected feature, and the geometry check results.
+<figure class="wshot slim"><img src="/assets/geofile/windows-geojson-inspector.jpg" alt="GeoFile Inspector for us_cities.geojson: GeoJSON format, Point geometry, 210 features, WGS 84 EPSG:4326, three fields, and validation results all passed" width="328" height="900" loading="lazy"><figcaption>The Inspector for a GeoJSON file of 210 points.</figcaption></figure></li>
+</ol>
+
+<h2>What the geometry check finds</h2>
+<p>GeoFile checks every file when it opens and lists the results under <b>Validation</b> in the Inspector. It doesn't fix anything automatically. It reports:</p>
+<ul>
+<li>Features without geometry, and empty geometries</li>
+<li>Invalid geometries, such as polygons that cross themselves</li>
+<li>Rings that aren't closed</li>
+<li>Coordinates that aren't numbers (NaN or infinity)</li>
+<li>Coordinates outside the longitude/latitude range, which often means the coordinate system is recorded wrongly</li>
+<li>Repeated consecutive vertices, and features with an excessive number of vertices</li>
+<li>Mixed geometry types in one file</li>
+</ul>
+<p>Click <b>Check again</b> to run the check again.</p>
+
+<h2>Convert GeoJSON to a shapefile or KML</h2>
+<p>Click <b>Convert</b>, choose <b>Shapefile</b> or <b>KML</b>, and GeoFile lists what will change before it writes anything. It then opens the output again and compares it with the original. For a shapefile, expect these changes:</p>
+<ul>
+<li>Property names longer than 10 bytes are renamed to unique short names.</li>
+<li>Points, lines and polygons in one file are split into one shapefile per type.</li>
+<li>Nested properties (objects or arrays) are stored as JSON text, but only after you tick <b>I agree to store nested attributes (objects/arrays) as JSON text</b>. GeoFile doesn't convert them silently.</li>
+</ul>
+<p>Going the other way, GeoJSON that GeoFile writes follows RFC 7946: WGS 84 longitude/latitude, with coordinates written to 7 decimals (about 1 cm). Converting up to 1,000 features at a time is free.</p>
+
+<h2>Free vs. Pro</h2>
+<div class="table-wrap"><table><thead><tr><th>What you can do</th><th>Free</th><th>Pro (one-time)</th></tr></thead><tbody>
+<tr><td>Open GeoJSON, SHP and KML: map, attribute table, search, Inspector</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Geometry check, distance and area measurement, PNG map image</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Convert between GeoJSON, SHP and KML, with reprojection</td><td>Up to 1,000 features at a time</td><td class="y">No limit</td></tr>
+<tr><td>Export CSV</td><td>Up to 1,000 rows at a time</td><td class="y">No limit</td></tr>
+<tr><td>Batch convert many files or whole folders</td><td class="y">No</td><td class="y">Yes</td></tr>
+</tbody></table></div>
+<p class="note">GeoFile Pro is a one-time in-app purchase with no subscription. It also works on your other PCs that use the same Microsoft account.</p>
+
+<h2>FAQ</h2>
+<div class="faq">
+<h3>Can I edit a GeoJSON file in GeoFile?</h3>
+<p>No. GeoFile opens, checks, converts and exports GIS files, but it doesn't edit features or properties. It never changes your original file.</p>
+<h3>Does GeoFile open TopoJSON or line-delimited GeoJSON?</h3>
+<p>No. It opens standard GeoJSON files (.geojson or .json), plus shapefiles and KML files.</p>
+<h3>Is there a street map or satellite image behind the data?</h3>
+<p>No. GeoFile works offline and draws your data on a plain background, with an optional coordinate grid.</p>
+<h3>Is my file uploaded anywhere?</h3>
+<p>No. Everything happens on your PC, with no account and no tracking.</p>
+<h3>Can I save the map as a picture?</h3>
+<p>Yes. <b>PNG</b> in the toolbar saves the visible area or the full extent, at a size you choose, with a white or transparent background.</p>
+</div>
+
+<h2>More GeoFile guides</h2>
+<ul class="related">
+<li><a href="/en/geofile/open-shapefile-without-arcgis-qgis/">How to Open a Shapefile on Windows Without ArcGIS or QGIS</a></li>
+<li><a href="/en/geofile/convert-kml-to-shapefile/">How to Convert KML to Shapefile on Windows</a></li>
+<li><a href="/en/geofile/shapefile-to-csv-excel/">How to Convert a Shapefile to CSV for Excel on Windows</a></li>
+</ul>
+
+<aside class="cta"><img src="/assets/geofile/icon-windows-150.png" alt="" width="64" height="64"><div><p class="t">GeoFile: Shapefile, KML &amp; GeoJSON Viewer &amp; Converter</p><p>Free to view on Windows 10 and 11. Pro is a one-time purchase.</p>
+<a class="btn" href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-view-geojson-windows">Get it from the Microsoft Store</a></div></aside>
+</main>
+<footer class="site"><p><a href="/en/geofile/">GeoFile for Windows</a> · <a href="/legal/geofile/">Privacy</a></p><p>© blue-code</p></footer>
+</body>
+</html>

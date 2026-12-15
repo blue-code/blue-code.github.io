@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Convert a Shapefile to CSV for Excel on Windows</title>
+<meta name="description">Export a shapefile's attribute table to CSV on Windows 10 or 11 and open it in Excel, with or without coordinates: longitude/latitude, X/Y, WKT, centroid or bounding box.">
+<link rel="canonical" href="https://blue-code.github.io/en/geofile/shapefile-to-csv-excel/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Convert a Shapefile to CSV for Excel on Windows">
+<meta property="og:description" content="Export a shapefile's attribute table to CSV on Windows 10 or 11 and open it in Excel, with or without coordinates: longitude/latitude, X/Y, WKT, centroid or bounding box.">
+<meta property="og:url" content="https://blue-code.github.io/en/geofile/shapefile-to-csv-excel/">
+<meta property="og:image" content="https://blue-code.github.io/assets/geofile/windows-shapefile-map.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<link rel="stylesheet" href="/assets/site.css">
+<style>figure.wshot{margin:20px 0 26px}figure.wshot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}figure.wshot.narrow img{max-width:544px}figure.wshot figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.6}ol.steps li{margin:10px 0}td.y{white-space:nowrap}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Convert a Shapefile to CSV for Excel on Windows","description":"Export a shapefile's attribute table to CSV on Windows 10 or 11 and open it in Excel, with or without coordinates: longitude/latitude, X/Y, WKT, centroid or bounding box.","image":"https://blue-code.github.io/assets/geofile/windows-shapefile-map.jpg","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":"https://blue-code.github.io/en/geofile/shapefile-to-csv-excel/","author":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"},"publisher":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"}}</script>
+</head>
+<body>
+<header class="site"><nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/">blue-code</a></li><li><a href="/en/geofile/">GeoFile for Windows</a></li><li aria-current="page">Shapefile to CSV</li></ol></nav></header>
+<main>
+<h1>How to Convert a Shapefile to CSV for Excel on Windows</h1>
+<p class="sub">The attribute table, with or without coordinates, in a file Excel opens directly</p>
+<p><b>Short answer:</b> Open the .shp file in <b>GeoFile</b>, click <b>CSV</b> (or press <b>Ctrl+Shift+E</b>), choose what to do with the shapes, leave the encoding at <b>UTF-8 BOM (Excel)</b> and click <b>Export</b>. Then open the .csv file in Excel. GeoFile writes CSV, not .xlsx, and Excel opens CSV files directly. Exporting up to 1,000 rows at a time is free. <b>GeoFile Pro</b>, a one-time purchase, removes the limit.</p>
+<p><a class="btn" href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-shapefile-to-csv-excel">Get GeoFile from the Microsoft Store</a></p>
+
+<h2>Export a shapefile to CSV</h2>
+<ol class="steps">
+<li><b>Install GeoFile</b> from the <a href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-shapefile-to-csv-excel">Microsoft Store</a> (Windows 10 version 1809 or later, or Windows 11).</li>
+<li><b>Open the .shp file</b> with <b>Open file</b>, <b>Ctrl+O</b> or drag and drop. The .dbf file must be in the same folder. GeoJSON and KML files work the same way. See <a href="/en/geofile/open-shapefile-without-arcgis-qgis/">How to Open a Shapefile</a> if it doesn't open.</li>
+<li><b>Check the text first.</b> If names with accents or non-Latin letters look garbled in the attribute table, fix it with <b>Change encoding</b> in the Inspector before you export.</li>
+<li><b>Optional: select only some features.</b> Click shapes on the map, or Ctrl-click and Shift-click rows in the attribute table.</li>
+<li><b>Click CSV</b> in the toolbar and choose the <b>Source layer</b>. Under <b>Features</b>, choose <b>All</b> or <b>Selected only</b>.</li>
+<li><b>Choose a Geometry export</b> option (see the table below). For a plain table, choose <b>Attributes only</b>.</li>
+<li><b>Choose the coordinates</b>, if you're exporting any: <b>WGS 84 longitude/latitude</b>, or <b>Source CRS X/Y</b> with an extra CRS column.</li>
+<li><b>Set the encoding and delimiter.</b> <b>UTF-8 BOM (Excel)</b> makes Excel show accented and non-Latin characters correctly. Use a <b>Semicolon</b> delimiter if your Excel uses a comma as the decimal separator, which is common in Europe. Keep <b>Header row</b> ticked so the first row has the field names.</li>
+<li><b>Choose what empty values look like</b> under <b>Null representation</b>. Leave it blank for empty cells, or type something like NULL.</li>
+<li><b>Click Export</b> and choose where to save. GeoFile tells you how many rows it saved.
+<figure class="wshot narrow"><img src="/assets/geofile/windows-csv-export.jpg" alt="GeoFile Export CSV dialog with Source layer, Features, Geometry export, Coordinates, Encoding and delimiter, Header row, Null representation and Output fields" width="528" height="694" loading="lazy"><figcaption>The Export CSV dialog. UTF-8 BOM (Excel) and a comma delimiter are a safe start for Excel.</figcaption></figure></li>
+</ol>
+
+<h2>Geometry export options</h2>
+<p>A CSV file is a table, so the shapes have to become columns. The column names depend on the coordinates you choose:</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Columns added (WGS 84)</th><th>Columns added (source CRS)</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Attributes only</td><td>None</td><td>None</td><td>Just the attribute table</td></tr>
+<tr><td>Point coordinates</td><td>LONGITUDE, LATITUDE</td><td>X, Y, CRS</td><td>Point layers only</td></tr>
+<tr><td>Geometry WKT</td><td>WKT</td><td>WKT, CRS</td><td>The full shape as text (Well-Known Text)</td></tr>
+<tr><td>Centroid</td><td>CENTROID_LON, CENTROID_LAT</td><td>CENTROID_X, CENTROID_Y, CRS</td><td>One point per shape. It doesn't keep the shape itself</td></tr>
+<tr><td>Bounding box</td><td>MIN_LON, MIN_LAT, MAX_LON, MAX_LAT</td><td>MIN_X, MIN_Y, MAX_X, MAX_Y, CRS</td><td>The rectangle around each shape</td></tr>
+</tbody></table></div>
+<p>To write longitude and latitude, GeoFile needs to know the shapefile's coordinate system. If the shapefile has no .prj file, use <b>Assign CRS</b> in the Inspector first. Elevation (Z) values aren't written to the CSV.</p>
+
+<h2>Open the CSV in Excel</h2>
+<ul>
+<li><b>Double-click the .csv file</b> to open it in Excel.</li>
+<li><b>Codes with leading zeros</b>, such as ZIP codes or parcel IDs, may lose their zeros when Excel opens the file. To keep them, open the file with <b>Data &gt; From Text/CSV</b> in Excel and set those columns to Text.</li>
+<li><b>Need an .xlsx file?</b> In Excel, use <b>File &gt; Save As</b> and choose Excel Workbook.</li>
+</ul>
+
+<h2>Free vs. Pro</h2>
+<div class="table-wrap"><table><thead><tr><th>What you can do</th><th>Free</th><th>Pro (one-time)</th></tr></thead><tbody>
+<tr><td>Open SHP, GeoJSON and KML, and search the attribute table</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Export CSV (all geometry options and encodings)</td><td>Up to 1,000 rows at a time</td><td class="y">No limit</td></tr>
+<tr><td>Convert between SHP, GeoJSON and KML</td><td>Up to 1,000 features at a time</td><td class="y">No limit</td></tr>
+<tr><td>Batch convert many files or whole folders</td><td class="y">No</td><td class="y">Yes</td></tr>
+</tbody></table></div>
+<p>Over the limit? You can select up to 1,000 features and export just those with <b>Selected only</b>.</p>
+<p class="note">GeoFile Pro is a one-time in-app purchase with no subscription. It also works on your other PCs that use the same Microsoft account.</p>
+
+<h2>FAQ</h2>
+<div class="faq">
+<h3>Why are my X and Y values large numbers like 2256151.93?</h3>
+<p>The shapefile uses a projected coordinate system, usually in meters or feet. Choose <b>WGS 84 longitude/latitude</b> to get degrees instead. The Inspector shows which system the shapefile uses.</p>
+<h3>Can I get coordinates for lines or polygons?</h3>
+<p>Yes, but not as a single X/Y pair. Choose <b>Centroid</b> for one point per shape, <b>Bounding box</b> for its extent, or <b>Geometry WKT</b> for the full shape as text.</p>
+<h3>Can GeoFile turn a CSV back into a shapefile?</h3>
+<p>No. GeoFile writes CSV files but doesn't open them.</p>
+<h3>Does exporting change the shapefile?</h3>
+<p>No. GeoFile only reads the original files and saves a new CSV file.</p>
+<h3>Can I export GeoJSON or KML attributes to CSV?</h3>
+<p>Yes. Open the file and use the same <b>CSV</b> button.</p>
+</div>
+
+<h2>More GeoFile guides</h2>
+<ul class="related">
+<li><a href="/en/geofile/open-shapefile-without-arcgis-qgis/">How to Open a Shapefile on Windows Without ArcGIS or QGIS</a></li>
+<li><a href="/en/geofile/convert-kml-to-shapefile/">How to Convert KML to Shapefile on Windows</a></li>
+<li><a href="/en/geofile/view-geojson-windows/">How to Open and View GeoJSON Files on Windows</a></li>
+</ul>
+
+<aside class="cta"><img src="/assets/geofile/icon-windows-150.png" alt="" width="64" height="64"><div><p class="t">GeoFile: Shapefile, KML &amp; GeoJSON Viewer &amp; Converter</p><p>Free to view on Windows 10 and 11. Pro is a one-time purchase.</p>
+<a class="btn" href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-shapefile-to-csv-excel">Get it from the Microsoft Store</a></div></aside>
+</main>
+<footer class="site"><p><a href="/en/geofile/">GeoFile for Windows</a> · <a href="/legal/geofile/">Privacy</a></p><p>© blue-code</p></footer>
+</body>
+</html>

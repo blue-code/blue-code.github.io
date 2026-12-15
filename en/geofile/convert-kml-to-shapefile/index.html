@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Convert KML to Shapefile on Windows</title>
+<meta name="description">Convert a Google Earth KML file to a shapefile (SHP) on Windows 10 or 11, offline: what happens to points, lines and polygons, styles and folders, and how the result is checked.">
+<link rel="canonical" href="https://blue-code.github.io/en/geofile/convert-kml-to-shapefile/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Convert KML to Shapefile on Windows">
+<meta property="og:description" content="Convert a Google Earth KML file to a shapefile (SHP) on Windows 10 or 11, offline: what happens to points, lines and polygons, styles and folders, and how the result is checked.">
+<meta property="og:url" content="https://blue-code.github.io/en/geofile/convert-kml-to-shapefile/">
+<meta property="og:image" content="https://blue-code.github.io/assets/geofile/windows-shapefile-map.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<link rel="stylesheet" href="/assets/site.css">
+<style>figure.wshot{margin:20px 0 26px}figure.wshot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}figure.wshot.narrow img{max-width:544px}figure.wshot figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.6}ol.steps li{margin:10px 0}td.y{white-space:nowrap}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Convert KML to Shapefile on Windows","description":"Convert a Google Earth KML file to a shapefile (SHP) on Windows 10 or 11, offline: what happens to points, lines and polygons, styles and folders, and how the result is checked.","image":"https://blue-code.github.io/assets/geofile/windows-shapefile-map.jpg","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":"https://blue-code.github.io/en/geofile/convert-kml-to-shapefile/","author":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"},"publisher":{"@type":"Organization","name":"blue-code","url":"https://blue-code.github.io/"}}</script>
+</head>
+<body>
+<header class="site"><nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/">blue-code</a></li><li><a href="/en/geofile/">GeoFile for Windows</a></li><li aria-current="page">Convert KML to shapefile</li></ol></nav></header>
+<main>
+<h1>How to Convert KML to Shapefile on Windows</h1>
+<p class="sub">Offline, with a list of what will change before you convert and a check after</p>
+<p><b>Short answer:</b> Open the .kml file in <b>GeoFile</b>, click <b>Convert</b>, choose <b>Shapefile</b> as the output format and click <b>Convert</b>. If the KML mixes points, lines and polygons, GeoFile writes one shapefile for each type, because a shapefile can only hold one type. After saving, it opens the new files again and compares them with the KML. Converting up to 1,000 features at a time is free. <b>GeoFile Pro</b>, a one-time purchase, removes the limit and adds batch conversion.</p>
+<p><a class="btn" href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-convert-kml-to-shapefile">Get GeoFile from the Microsoft Store</a></p>
+
+<h2>Have a KMZ file?</h2>
+<p>GeoFile opens .kml files, not .kmz. A KMZ file is a KML file packed in a ZIP. Make a copy of the .kmz file, rename the copy to .zip, extract it in File Explorer, and open the .kml file inside (usually <b>doc.kml</b>) in GeoFile. Images and overlays inside the KMZ aren't used.</p>
+
+<h2>Convert a KML file to a shapefile</h2>
+<ol class="steps">
+<li><b>Install GeoFile</b> from the <a href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-convert-kml-to-shapefile">Microsoft Store</a> (Windows 10 version 1809 or later, or Windows 11). You don't need Google Earth.</li>
+<li><b>Open the .kml file</b> with <b>Open file</b>, <b>Ctrl+O</b> or drag and drop. The Inspector lists what the file contains, such as styles that a conversion won't keep. Network links and remote images in the KML are never downloaded.</li>
+<li><b>Click Convert</b> in the toolbar.</li>
+<li><b>Pick the layer</b> under <b>Source layer</b>, if the KML opened as more than one layer.</li>
+<li><b>Choose Shapefile</b> under <b>Output format</b>.</li>
+<li><b>Choose the coordinate system.</b> KML always uses WGS 84 longitude/latitude (EPSG:4326). Keep it with <b>Keep source CRS</b>, or pick <b>Reproject to another CRS</b> and search by EPSG code or name, for example a UTM zone or a national grid. Coordinates are actually transformed, not just relabeled.</li>
+<li><b>Leave the DBF text encoding at UTF-8</b> unless the software you send the shapefile to needs another one. GeoFile writes a .cpg file so other programs know the encoding.</li>
+<li><b>Choose how to save</b>: <b>Files in a folder</b> or <b>One ZIP file</b>. A shapefile is several files, so a ZIP is easier to email or upload.</li>
+<li><b>Read "What this conversion will change"</b> at the bottom of the dialog. It lists only what applies to your file, such as renamed fields or styles that won't be kept.
+<figure class="wshot narrow"><img src="/assets/geofile/windows-convert-dialog.jpg" alt="GeoFile Convert GIS file dialog with Source layer, Output format, Target CRS, Features, Preset and Output fields, and a list of what the conversion will change" width="588" height="682" loading="lazy"><figcaption>The Convert dialog. The list at the bottom changes with your file and the format you choose (shown here: a shapefile converted to GeoJSON).</figcaption></figure></li>
+<li><b>Click Convert.</b> GeoFile writes the files to a temporary folder, opens them again to check them, and only then moves them to the folder you chose. If the check fails, no output is left behind.
+<figure class="wshot narrow"><img src="/assets/geofile/windows-conversion-report.jpg" alt="GeoFile Conversion result window: Success, output re-read and verified, with feature count, geometry type, coordinate system, fields, extent, coordinate accuracy and null value checks" width="608" height="596" loading="lazy"><figcaption>The result window. <b>Save report</b> keeps the checks and field mapping as a text or JSON file.</figcaption></figure></li>
+</ol>
+
+<h2>What changes when KML becomes a shapefile</h2>
+<p>KML and shapefiles don't store the same things. These are the differences GeoFile tells you about before you convert:</p>
+<div class="table-wrap"><table><thead><tr><th>In the KML</th><th>In the shapefile</th></tr></thead><tbody>
+<tr><td>Points, lines and polygons in one file</td><td>Split into separate files, for example <b>name_points.shp</b>, <b>name_lines.shp</b> and <b>name_polygons.shp</b></td></tr>
+<tr><td>Placemark data (ExtendedData)</td><td>Kept as attribute fields</td></tr>
+<tr><td>Field names longer than 10 bytes</td><td>Renamed to unique short names. The report lists each old and new name</td></tr>
+<tr><td>Text values longer than 254 bytes, such as long descriptions</td><td>Cut to 254 bytes, the limit of a .dbf file. GeoFile tells you which field and how many values</td></tr>
+<tr><td>Altitude</td><td>Kept as Z values</td></tr>
+<tr><td>Styles (colors, icons)</td><td>Not kept</td></tr>
+<tr><td>Folder structure</td><td>Not kept</td></tr>
+<tr><td>Network links and Google extension (gx) elements</td><td>Not included</td></tr>
+<tr><td>A placemark that mixes several types in one MultiGeometry</td><td>Can't be stored in a shapefile. It's listed as not written in the report, not dropped silently</td></tr>
+</tbody></table></div>
+
+<h2>Convert many KML files at once (Pro)</h2>
+<ol class="steps">
+<li>Click <b>Batch</b> in the toolbar.</li>
+<li>Use <b>Add files</b> or <b>Add folder</b> to list the KML files.</li>
+<li>Choose <b>Shapefile</b>, the target coordinate system, the DBF encoding and, if you want, <b>One ZIP file</b>. Then choose the output folder.</li>
+<li>Click <b>Convert all</b>. At the end you'll see the total and how many files were completed, failed or skipped, with the reason for each file. One bad file doesn't stop the rest.
+<figure class="wshot narrow"><img src="/assets/geofile/windows-batch-convert.jpg" alt="GeoFile Batch conversion window with input files, output format, target CRS, DBF text encoding, One ZIP file option and output folder" width="628" height="778" loading="lazy"><figcaption>Batch conversion takes shapefiles, GeoJSON and KML files in one list.</figcaption></figure></li>
+</ol>
+
+<h2>Free vs. Pro</h2>
+<div class="table-wrap"><table><thead><tr><th>What you can do</th><th>Free</th><th>Pro (one-time)</th></tr></thead><tbody>
+<tr><td>Open and inspect KML, SHP and GeoJSON</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Convert KML to shapefile, with reprojection and a verified result</td><td>Up to 1,000 features at a time</td><td class="y">No limit</td></tr>
+<tr><td>Export CSV</td><td>Up to 1,000 rows at a time</td><td class="y">No limit</td></tr>
+<tr><td>Batch convert many files or whole folders</td><td class="y">No</td><td class="y">Yes</td></tr>
+</tbody></table></div>
+<p>Over the limit? You can select up to 1,000 features on the map or in the attribute table and convert just those with <b>Selected only</b>.</p>
+<p class="note">GeoFile Pro is a one-time in-app purchase with no subscription. It also works on your other PCs that use the same Microsoft account.</p>
+
+<h2>FAQ</h2>
+<div class="faq">
+<h3>Will my Google Earth colors and icons carry over?</h3>
+<p>No. Shapefiles don't store styles, so colors and icons are left out. GeoFile says so before you convert.</p>
+<h3>Can I convert a shapefile to KML too?</h3>
+<p>Yes. Choose KML as the output format. The KML is written in WGS 84 longitude/latitude, and no styles are written.</p>
+<h3>Does converting change my KML file?</h3>
+<p>No. GeoFile never writes over an original. If a file with the output name already exists, it saves as "name (1)" instead.</p>
+<h3>Does it work without an internet connection?</h3>
+<p>Yes. GeoFile works fully offline, and files are never uploaded.</p>
+<h3>Can it open KMZ files directly?</h3>
+<p>No. Extract the KML file from the KMZ first, as described above.</p>
+</div>
+
+<h2>More GeoFile guides</h2>
+<ul class="related">
+<li><a href="/en/geofile/open-shapefile-without-arcgis-qgis/">How to Open a Shapefile on Windows Without ArcGIS or QGIS</a></li>
+<li><a href="/en/geofile/shapefile-to-csv-excel/">How to Convert a Shapefile to CSV for Excel on Windows</a></li>
+<li><a href="/en/geofile/view-geojson-windows/">How to Open and View GeoJSON Files on Windows</a></li>
+</ul>
+
+<aside class="cta"><img src="/assets/geofile/icon-windows-150.png" alt="" width="64" height="64"><div><p class="t">GeoFile: Shapefile, KML &amp; GeoJSON Viewer &amp; Converter</p><p>Free to view on Windows 10 and 11. Pro is a one-time purchase.</p>
+<a class="btn" href="https://apps.microsoft.com/detail/9n0prb1vdfl3?cid=web-guide-convert-kml-to-shapefile">Get it from the Microsoft Store</a></div></aside>
+</main>
+<footer class="site"><p><a href="/en/geofile/">GeoFile for Windows</a> · <a href="/legal/geofile/">Privacy</a></p><p>© blue-code</p></footer>
+</body>
+</html>
