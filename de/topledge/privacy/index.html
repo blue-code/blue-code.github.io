@@ -25,30 +25,40 @@
 <header class="site"><nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/">blue-code</a></li><li>Topledge</li><li aria-current="page">Datenschutzerklärung für Topledge</li></ol></nav></header>
 <main>
 <h1>Datenschutzerklärung für Topledge</h1>
-<p class="sub">Gültig ab: 23. Dezember 2026</p>
+<p class="sub">Gültig ab: 31. Dezember 2026</p>
 <p>Topledge ist eine Leiste am oberen Rand des Windows-Bildschirms mit Musiksteuerung, Timern, Zwischenablageverlauf und Dateiablage. Kurz gesagt: Alles bleibt auf deinem PC, und wir erheben keine personenbezogenen Daten.</p>
 <h2>Was wir erheben</h2>
 <p>Nichts. Topledge hat kein Konto, keine Analyse, keine Werbung und keine Absturzberichte. Wir erhalten niemals deine kopierten Texte, Dateien, Dateinamen, Musik oder Nutzungsdaten.</p>
 <h2>Zwischenablageverlauf</h2>
-<p>Der Verlauf ist aus, bis du ihn einschaltest. Solange er an ist, speichert Topledge kopierte Texte, den Zeitpunkt des Kopierens und ob ein Eintrag angeheftet ist. Kopierte Bilder und Dateien werden nicht aufgezeichnet.</p>
+<p>Der Verlauf ist aus, bis du ihn einschaltest. Solange er an ist, speichert Topledge kopierte Texte, den Zeitpunkt des Kopierens und ob ein Eintrag angeheftet ist. Mit Pro kannst du zusätzlich „Kopierte Bilder behalten“ einschalten. Dann werden kopierte Bilder ebenso verschlüsselt behalten, bis zu 100 Bilder und 200 MB; die ältesten werden zuerst entfernt. Vorher werden keine Bilder aufgezeichnet. Kopierte Dateien werden nicht aufgezeichnet.</p>
 <p>Text, den eine App vom Verlauf ausschließt, wie es Passwortmanager in der Regel tun, wird nie gespeichert. Kennzeichnet eine App ihren Text nicht so, kann Topledge nicht erkennen, dass er vertraulich ist, und speichert ihn wie jeden anderen Text.</p>
 <p>Der Verlauf liegt nur auf diesem PC, verschlüsselt mit deinem Windows-Konto (DPAPI). Du kannst ihn jederzeit ausschalten, ihn mit „Verlauf nach einem Neustart behalten“ nach einem Neustart nicht mehr behalten oder mit „Alles löschen“ löschen. Ausschalten beendet die Aufzeichnung; bereits gespeicherte Texte bleiben, bis du sie löschst.</p>
 <h2>Dateien</h2>
 <p>Wenn du Dateien ablegst, merkt sich Topledge nur ihren Speicherort. Die Originale werden nicht kopiert, verschoben, geändert, gelöscht oder hochgeladen. In der Gratisversion bleibt die Liste im Arbeitsspeicher und wird beim Beenden geleert. Mit Pro wird die Liste der Speicherorte auf diesem PC gespeichert, verschlüsselt mit deinem Windows-Konto. Ziehst oder kopierst du eine Datei heraus, legt Windows am Zielort eine Kopie an.</p>
+<h2>Pro-Werkzeuge</h2>
+<p>Textbausteine sind Texte, die du selbst speicherst. Sie liegen auf diesem PC, verschlüsselt mit deinem Windows-Konto, bis du sie löschst.</p>
+<p>Wenn du Text vom Bildschirm kopieren willst, nimmt Topledge ein Bild des Bildschirms auf, liest den Text im gewählten Bereich mit der in Windows enthaltenen Texterkennung auf diesem PC und verwirft das Bild. Der Text kommt in die Zwischenablage und, wenn der Verlauf an ist, in den Verlauf.</p>
+<p>Wenn du einfügen willst, sendet Topledge einmal den Tastenbefehl zum Einfügen (Strg+V) an das Fenster, das du benutzt hast. Andere Tasten werden nicht gesendet, und deine Eingaben werden nicht aufgezeichnet.</p>
+<p>Dateiwerkzeuge lesen die gewählten Dateien und legen das Ergebnis als neue Datei neben der ersten Datei oder im Ordner „Dokumente“ ab. Die Originale werden nicht verändert.</p>
 <h2>Musik, Zeiger und Fenster</h2>
 <p>Um den aktuellen Titel anzuzeigen, liest Topledge Titel, Interpret und Cover aus der Windows-Mediensteuerung und sendet Befehle für Wiedergabe, Pause und Titelwechsel. Um zu wissen, wann sie sich öffnen oder ausblenden soll, prüft die App die Zeigerposition, ob eine Maustaste gedrückt ist, sowie Position, Größe und Art von Fenstern. Sie liest weder Fenstertitel oder -inhalte noch das, was du in anderen Apps eingibst. Nichts davon wird gespeichert.</p>
+<p>Solange das Panel offen ist, liest Topledge auch Lautstärke, Bildschirmhelligkeit, CPU- und Speicherauslastung sowie den Akkustand und ändert Lautstärke oder Helligkeit, wenn du den Regler bewegst. Diese Werte werden nicht gespeichert.</p>
 <h2>Auf deinem PC gespeicherte Daten</h2>
 <ul>
-<li>settings.json: deine Einstellungen, einschließlich gespeicherter Timerzeiten</li>
+<li>settings.json: deine Einstellungen, einschließlich gespeicherter Timerzeiten, und an wie vielen Tagen du das Panel geöffnet hast</li>
 <li>clips.dat: Zwischenablageverlauf (verschlüsselt, nur wenn eingeschaltet)</li>
 <li>shelf.dat: Speicherorte von Dateien (verschlüsselt, nur Pro)</li>
 <li>license.dat: dein Pro-Status (verschlüsselt), damit Pro offline funktioniert</li>
+<li>Ordner images: kopierte Bilder (verschlüsselt, nur wenn eingeschaltet)</li>
+<li>snippets.dat: Textbausteine (verschlüsselt, nur Pro)</li>
+<li>trial.dat: Beginn des Pro-Tests und verstrichene Zeit (verschlüsselt). Eine Kopie liegt in den app-eigenen Windows-Einstellungen</li>
 </ul>
 <p>Diese Dateien verlassen deinen PC nie. Beim Deinstallieren der App werden sie entfernt.</p>
 <h2>Microsoft Store</h2>
 <p>Um zu prüfen, ob du Pro besitzt, und den Kauf zu ermöglichen, nutzt die App den Microsoft Store-Dienst in Windows. Microsoft verarbeitet diesen Austausch gemäß der Microsoft-Datenschutzerklärung (https://privacy.microsoft.com/privacystatement). Die App stellt keine weiteren Netzwerkanfragen.</p>
+<p>Nach einigen Tagen Nutzung kann die App einmal das Bewertungsfenster des Microsoft Store zeigen. Was du dort eingibst, geht an Microsoft, nicht an uns.</p>
 <h2>Links und Feedback</h2>
-<p>Diese Erklärung und „Feedback senden“ öffnen sich im Browser. „Feedback senden“ öffnet ein Google-Formular, in dem App-Name, Version und Sprache bereits eingetragen sind. Es wird nichts gesendet, solange du das Formular nicht abschickst. Dafür gilt die Datenschutzerklärung von Google.</p>
+<p>Diese Erklärung und „Feedback senden“ öffnen sich im Browser. „Feedback senden“ öffnet ein Google-Formular, in dem App-Name, Version und Sprache bereits eingetragen sind. Diese drei Angaben werden beim Öffnen der Seite als Teil der Adresse an Google übertragen, noch bevor du etwas abschickst. Was du schreibst, wird nur gesendet, wenn du das Formular abschickst. Die App fügt nichts weiter hinzu, etwa kopierte Texte oder Dateinamen. Dafür gilt die Datenschutzerklärung von Google.</p>
 <h2>Kinder</h2>
 <p>Topledge erhebt von niemandem personenbezogene Daten, auch nicht von Kindern.</p>
 <h2>Änderungen und Kontakt</h2>
